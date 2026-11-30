@@ -1,4 +1,4 @@
-giservices:
+services:
   - type: web
     name: scout-docs-backend
     runtime: python
