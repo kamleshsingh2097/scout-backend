@@ -1,0 +1,34 @@
+---
+id: "users"
+title: "User Management"
+sidebar_position: 2
+description: "Manage tenant users, licenses, roles, and status from the Administration module."
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Manage system users, track seat utilization, and assign security roles within your organization by navigating to **Administration** → **User Management**. 
+
+![User Management](/img/client/03-users-screenshot.png)
+
+## License utilization
+
+The top metrics panel summarizes your organization's licensing allocation:
+
+| Metric | Description |
+| :--- | :--- |
+| **Seats in Use** | Total number of active user accounts currently consuming a license. |
+| **Available Seats** | Remaining licenses available for new users. |
+| **Total Licenses** | Maximum pool of purchased licenses. |
+| **Utilization** | Percentage bar showing current license consumption against your total limit. |
+
+## User directory and filtering
+
+The main data table displays all registered users in your tenant alongside their assigned security roles, account statuses, and timestamps for **Last Activity**. You can locate specific accounts using the following controls:
+
+- **Search user by name**: Enter keywords to filter the list by user name.
+- **All Roles**: Filter the user directory by specific access permissions (such as **GOVCON360 User** or **Unassigned role**).
+- **All Statuses**: Filter the view by account state (such as **Active**, **Deactivated**, or **Activation Pending**).
+
+You can check notifications or manage alerts via the bell icon, or review your profile security settings if you need to [Change Password](../getting-started/reset-password.mdx). For broader updates, check incoming alerts under [View All](./notifications.mdx).

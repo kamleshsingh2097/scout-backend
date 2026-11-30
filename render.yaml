@@ -1,0 +1,45 @@
+giservices:
+  - type: web
+    name: scout-docs-backend
+    runtime: python
+    plan: standard            # ~2 GB RAM: the embedding model (PyTorch) will not fit in 512 MB
+    region: singapore         # closest Render region to India
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn rag_app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    disk:                     # keeps chat sessions, FAISS indexes and the model cache across deploys
+      name: scout-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      # --- secrets: set these in the Render dashboard ---
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGINS     # e.g. https://public.yourco.com,https://client.yourco.com,https://admin.yourco.com
+        sync: false
+      - key: PORTAL_KEY_PUBLIC
+        generateValue: true
+      - key: PORTAL_KEY_CLIENT
+        generateValue: true
+      - key: PORTAL_KEY_ADMIN
+        generateValue: true
+      - key: SYNC_ADMIN_KEY
+        generateValue: true
+      # --- paths on the persistent disk ---
+      - key: SESSIONS_DIR
+        value: /var/data/sessions
+      - key: INDEXES_DIR
+        value: /var/data/indexes
+      - key: LOGS_DIR
+        value: /var/data/logs
+      - key: HF_HOME
+        value: /var/data/hf
+      # --- behaviour ---
+      - key: TRUST_PROXY
+        value: "true"
+      - key: AUTO_SYNC
+        value: "true"
+      - key: LLM_PROVIDER
+        value: gemini

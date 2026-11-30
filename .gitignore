@@ -1,0 +1,23 @@
+.venv/
+.vscode/
+*.log
+__pycache__/
+*.pyc
+.env
+models/all-MiniLM-L6-v2/
+.DS_Store
+myvenv/
+session27_28/ai_knowledge_assistant/models/
+
+# Data directories and persistence files
+data/
+/data/
+**/records.json
+**/*.faiss
+/rag_using_grep/upload/
+/rag_using_grep/chats/
+logs/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
